@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Tasks</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+
+    h2 {
+        background: #004aad;
+        color: white;
+        padding: 10px;
+        border-radius: 4px;
+        width: fit-content;
+    }
+
+    /* Boxes */
+    .box {
+        background: white;
+        padding: 15px;
+        margin-bottom: 25px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    /* Form styling */
+    form input {
+        padding: 8px;
+        width: 200px;
+        margin-top: 5px;
+        border: 1px solid #888;
+        border-radius: 4px;
+    }
+
+    form button {
+        padding: 8px 15px;
+        margin-top: 10px;
+        background: #004aad;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    form button:hover {
+        background: #003580;
+    }
+
+</style>
+
+</head>
+<body>
+
+<h2>i. Arithmetic Operations</h2>
+<div class="box">
+<script>
+  let num1 = parseFloat(prompt("Enter first number:"));
+  let num2 = parseFloat(prompt("Enter second number:"));
+  document.write("Sum: " + (num1 + num2) + "<br>");
+  document.write("Difference: " + (num1 - num2) + "<br>");
+  document.write("Product: " + (num1 * num2) + "<br>");
+  document.write("Quotient: " + (num1 / num2) + "<br><br>");
+</script>
+</div>
+
+
+<h2>ii. Array Operations</h2>
+<div class="box">
+<script>
+  let arr = [12, 45, 7, 23, 89];
+  let largest = Math.max(...arr);
+  let smallest = Math.min(...arr);
+  document.write("Array: " + arr + "<br>");
+  document.write("Largest: " + largest + "<br>");
+  document.write("Smallest: " + smallest + "<br>");
+  document.write("Ascending: " + arr.slice().sort((a,b)=>a-b) + "<br>");
+  document.write("Descending: " + arr.slice().sort((a,b)=>b-a) + "<br><br>");
+</script>
+</div>
+
+
+<h2>iii. Form Validation</h2>
+<div class="box">
+<form id="myForm">
+  Name: <br>
+  <input type="text" id="name"><br><br>
+
+  Email: <br>
+  <input type="text" id="email"><br><br>
+
+  Age: <br>
+  <input type="text" id="age"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("myForm").onsubmit = function(e) {
+  e.preventDefault();
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let age = parseInt(document.getElementById("age").value);
+
+  if (name.length === 0) {
+    alert("Name is required"); return;
+  }
+  if (!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email)) {
+    alert("Invalid email"); return;
+  }
+  if (isNaN(age) || age < 18 || age > 100) {
+    alert("Age must be between 18 and 100"); return;
+  }
+  alert("Form submitted successfully");
+};
+</script>
+</div>
+
+
+<h2>iv. Student Object</h2>
+<div class="box">
+<script>
+  let student = {name:"Sukhman Singh", age:21, grade:"A"};
+  student.class = "2Q23";
+  student.grade = "A";
+
+  for (let key in student) {
+    document.write(key + ": " + student[key] + "<br>");
+  }
+  document.write("<br>");
+</script>
+</div>
+
+
+<h2>v. Array Functions</h2>
+<div class="box">
+<script>
+  function processArray(arr) {
+    return arr.filter(x=>x%2===0).map(x=>x*2).reduce((a,b)=>a+b,0);
+  }
+  let numbers = [1,2,3,4,5,6];
+  document.write("Original: " + numbers + "<br>");
+  document.write("Resulting Sum: " + processArray(numbers));
+</script>
+</div>
+
+</body>
+</html>

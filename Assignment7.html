@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .form-container {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input,
+    textarea,
+    button {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .task {
+      background: white;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .task h3 {
+      margin: 0;
+    }
+
+    .task p {
+      margin: 5px 0 10px;
+    }
+
+    .task img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .task .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .task.completed h3,
+    .task.completed p {
+      text-decoration: line-through;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>To-Do List</h1>
+  <div class="form-container">
+    <input type="text" id="title" placeholder="Task Title">
+    <textarea id="description" placeholder="Task Description"></textarea>
+    <button id="addTask">Add Task</button>
+  </div>
+  <div id="taskList"></div>
+
+  <script>
+    const addTaskBtn = document.getElementById("addTask");
+    const taskList = document.getElementById("taskList");
+
+    addTaskBtn.addEventListener("click", () => {
+      const title = document.getElementById("title").value.trim();
+      const description = document.getElementById("description").value.trim();
+      if (!title || !description) return;
+
+      const taskDiv = document.createElement("div");
+      taskDiv.className = "task";
+
+      const img = document.createElement("img");
+      img.src = "https://picsum.photos/400/200?random";
+      taskDiv.appendChild(img);
+
+      const h3 = document.createElement("h3");
+      h3.textContent = title;
+      const p = document.createElement("p");
+      p.textContent = description;
+
+      taskDiv.appendChild(h3);
+      taskDiv.appendChild(p);
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const completeBtn = document.createElement("button");
+      completeBtn.textContent = "Mark as Completed";
+      completeBtn.onclick = () => {
+        taskDiv.classList.toggle("completed");
+        completeBtn.textContent = taskDiv.classList.contains("completed")
+          ? "Mark as Incomplete"
+          : "Mark as Completed";
+      };
+
+      const editBtn = document.createElement("button");
+      editBtn.textContent = "Edit";
+      editBtn.onclick = () => {
+        if (editBtn.textContent === "Edit") {
+          const titleInput = document.createElement("input");
+          titleInput.type = "text";
+          titleInput.value = h3.textContent;
+          const descInput = document.createElement("textarea");
+          descInput.value = p.textContent;
+
+          taskDiv.insertBefore(titleInput, h3);
+          taskDiv.insertBefore(descInput, p);
+          taskDiv.removeChild(h3);
+          taskDiv.removeChild(p);
+
+          editBtn.textContent = "Save";
+        } else {
+          const newTitle = taskDiv.querySelector("input").value;
+          const newDesc = taskDiv.querySelector("textarea").value;
+
+          h3.textContent = newTitle;
+          p.textContent = newDesc;
+
+          taskDiv.insertBefore(h3, taskDiv.querySelector("input"));
+          taskDiv.insertBefore(p, taskDiv.querySelector("textarea"));
+          taskDiv.removeChild(taskDiv.querySelector("input"));
+          taskDiv.removeChild(taskDiv.querySelector("textarea"));
+
+          editBtn.textContent = "Edit";
+        }
+      };
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.textContent = "Delete";
+      deleteBtn.onclick = () => taskDiv.remove();
+
+      actions.appendChild(completeBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      taskDiv.appendChild(actions);
+      taskList.appendChild(taskDiv);
+
+      document.getElementById("title").value = "";
+      document.getElementById("description").value = "";
+    });
+  </script>
+</body>
+
+</html>
